@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beta Fiesta 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #050505;
+            --text-white: #ffffff;
+            --accent-red: #ff3333;
+            --font-main: 'Jersey 10', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            font-weight: 400;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            background-image: url('img/homepage/bg-about.png'); 
+            background-repeat: repeat;
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- RESPONSIVE LAYOUT CONTAINER --- */
+        .section-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2.section-title {
+            font-size: clamp(40px, 5vw, 64px);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        /* --- INTERACTIVE RETRO BUTTONS --- */
+        .btn-retro {
+            display: inline-block;
+            background: #b8b8b8;
+            color: #000000;
+            padding: 10px 35px;
+            font-size: 26px;
+            text-decoration: none;
+            border: 3px solid #ffffff;
+            box-shadow: 4px 4px 0px #444444;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-retro:hover {
+            background: #ffffff;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--accent-red);
+        }
+        
+        .btn-retro:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000;
+        }
+
+        /* --- HEADER NAVIGATION BAR --- */
+        header {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            background: url('img/homepage/top.jpg') center/cover no-repeat;
+            border-bottom: 3px solid #222;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo-group img {
+            height: clamp(45px, 4vw, 65px);
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-title {
+            font-size: clamp(32px, 4.5vw, 56px);
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 3px 3px 0px #000;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            transition: transform 0.2s ease;
+        }
+
+        .menu-container:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .menu-icon-img {
+            width: 45px;
+            height: auto;
+            cursor: pointer;
+            object-fit: contain;
+        }
+
+        /* --- MOBILE DRAWER DROPDOWN --- */
+        .mobile-nav-menu {
+            position: fixed;
+            top: 110px;
+            right: -100%;
+            width: 280px;
+            height: calc(100vh - 110px);
+            background: rgba(5, 5, 5, 0.95);
+            border-left: 3px solid #222;
+            z-index: 999;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            transition: right 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .mobile-nav-menu.open {
+            right: 0;
+        }
+
+        .mobile-nav-menu a {
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            border-bottom: 2px dashed #333;
+            padding-bottom: 8px;
+        }
+
+        .mobile-nav-menu a:hover {
+            color: var(--accent-red);
+            border-bottom-color: var(--accent-red);
+        }
+
+        /* --- CAROUSEL HERO BLOCK --- */
+        .hero {
+            height: clamp(600px, 80vh, 900px);
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('img/homepage/banner.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-sub-nav {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: clamp(40px, 8vw, 160px);
+            z-index: 10;
+        }
+
+        .hero-sub-nav a {
+            color: #ffffff;
+            font-size: 32px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .hero-sub-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-red);
+            transition: width 0.2s ease;
+        }
+
+        .hero-sub-nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero-sub-nav a:hover {
+            color: var(--accent-red);
+        }
+
+        .hero-title-wrapper {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(60px, 8vw, 110px);
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 4px 4px 0px #000;
+            -webkit-text-stroke: 2px #000;
+            animation: textPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes textPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); text-shadow: 5px 5px 0px var(--accent-red); }
+        }
+
+        .hero .start-btn {
+            font-size: clamp(80px, 10vw, 130px);
+            color: var(--accent-red);
+            text-shadow: 5px 5px 0px #000;
+            -webkit-text-stroke: 3px #000;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font-main);
+            letter-spacing: 3px;
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hero .start-btn:hover {
+            transform: scale(1.1) rotate(-2deg);
+            color: #ffffff;
+            text-shadow: 5px 5px 0px var(--accent-red);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 2px solid #000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #000;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            z-index: 15;
+        }
+
+        .carousel-arrow:hover {
+            background-color: var(--accent-red);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .arrow-left { left: clamp(10px, 3vw, 40px); }
+        .arrow-right { right: clamp(10px, 3vw, 40px); }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 18px;
+            height: 18px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            border: 2px solid #000;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .dot.active {
+            background-color: var(--accent-red);
+        }
+
+        /* --- STAGGERED ARC SECTION --- */
+        .about-text {
+            max-width: 950px;
+            margin: 0 auto 40px auto;
+            font-size: clamp(20px, 2.5vw, 26px);
+            line-height: 1.6;
+            color: #dddddd;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .about-circles {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; 
+            gap: clamp(20px, 4vw, 50px);
+            min-height: 380px; 
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .circle-item:hover {
+            transform: translateY(-10px) scale(1.05) !important;
+        }
+
+        .circle-item.side-node {
+            width: 220px;
+            margin-bottom: 20px;
+        }
+
+        .circle-item.center-node {
+            width: 290px;
+            transform: translateY(-50px); 
+        }
+
+        .circle-img-frame {
+            border-radius: 50%;
+            border: 3px solid #333;
+            overflow: hidden;
+            background-color: #111;
+            display: block;
+            transition: border-color 0.2s ease;
+        }
+
+        .circle-item:hover .circle-img-frame {
+            border-color: var(--accent-red);
+        }
+
+        .side-node .circle-img-frame {
+            width: 210px;
+            height: 210px;
+            margin-bottom: 20px;
+        }
+
+        .center-node .circle-img-frame {
+            width: 280px;
+            height: 280px;
+            margin-bottom: 20px;
+            border: 4px solid #444;
+        }
+
+        .circle-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .circle-item p {
+            font-size: 24px;
+            color: #ffffff;
+            text-shadow: 2px 2px 3px #000;
+            text-align: center;
+            line-height: 1.2;
+            width: 100%;
+        }
+
+        /* --- BIRO / BANNERS SECTION --- */
+        .biro-list {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .biro-banner {
+            width: 100%;
+            min-height: 220px;
+            border: 3px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px clamp(20px, 5vw, 60px);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 20px;
+            transition: all 0.25s ease;
+        }
+        
+        .biro-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            transition: background 0.2s ease;
+            z-index: 1;
+        }
+        
+        .biro-banner:hover::before {
+            background: rgba(0, 0, 0, 0);
+        }
+
+        .biro-banner:hover {
+            border-color: #fff;
+            box-shadow: 0px 0px 15px rgba(255,255,255,0.2);
+        }
+
+        .biro-banner h3 {
+            font-size: clamp(32px, 4vw, 48px);
+            text-shadow: 3px 3px 4px rgba(0,0,0,0.9);
+            text-align: left;
+            line-height: 1.2;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .biro-banner .btn-retro {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- CREW COUNTER SECTION --- */
+        .crew-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .crew-row {
+            display: flex;
+            align-items: center;
+            gap: clamp(20px, 5vw, 60px);
+            width: 100%;
+            max-width: 480px;
+            justify-content: flex-start;
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border: 1px solid #222;
+            border-radius: 80px 20px 20px 80px;
+            transition: transform 0.2s ease;
+        }
+        
+        .crew-row:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .crew-badge {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .crew-info {
+            font-size: clamp(38px, 4vw, 58px);
+            text-align: left;
+            letter-spacing: 1px;
+        }
+
+        .crew-info .count {
+            font-weight: bold;
+        }
+        .text-green { color: #2ecc71; }
+        .text-blue { color: #3498db; }
+
+        /* --- SPLIT TENTATIF SECTION --- */
+        .split-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .split-left {
+            flex: 1;
+            text-align: left;
+            min-width: 300px;
+        }
+
+        .split-left h2 {
+            font-size: clamp(40px, 5vw, 64px);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .split-left p {
+            font-size: 28px;
+            color: #aaaaaa;
+            margin-bottom: 45px;
+            line-height: 1.4;
+        }
+
+        .split-right {
+            flex: 1.2;
+            min-width: 300px;
+            transition: transform 0.3s ease;
+        }
+        
+        .split-right:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        .split-right img {
+            width: 100%;
+            border: 4px solid #222;
+        }
+
+        /* --- CALENDAR SECTION --- */
+        .calendar-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(30px, 6vw, 100px);
+            padding: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .calendar-widget {
+            width: 100%;
+            max-width: 380px;
+            transition: transform 0.3s ease;
+        }
+        
+        .calendar-widget:hover {
+            transform: scale(1.05);
+        }
+        
+        .calendar-widget img {
+            width: 100%;
+            height: auto;
+        }
+
+        .calendar-info {
+            text-align: left;
+            max-width: 550px;
+        }
+
+        .calendar-info p {
+            font-size: clamp(28px, 3.5vw, 42px);
+            line-height: 1.4;
+            margin-bottom: 40px;
+        }
+
+        /* --- FOOTER & CONTACT SECTION --- */
+        footer {
+            border-top: 3px solid #222;
+            padding: 60px 20px;
+            background: #000000;
+            background-image: url('img/homepage/bg-contact.png');
+            background-repeat: repeat;
+        }
+
+        .footer-content {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .footer-content h4 {
+            font-size: clamp(28px, 3.5vw, 38px);
+            margin-bottom: 20px;
+            max-width: 900px;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .footer-content p {
+            font-size: 26px;
+            color: #888888;
+            margin-bottom: 35px;
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 28px;
+            color: #cccccc;
+            text-decoration: none;
+            width: fit-content;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .contact-row:hover {
+            color: var(--accent-red);
+            transform: translateX(5px);
+        }
+
+        .contact-row img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .contact-desc {
+            margin: 10px 0; 
+            color: #ffffff; 
+            font-size: 26px;
+            max-width: 900px;
+            line-height: 1.4;
+        }
+
+        /* --- BREAKPOINTS DISPATCHER --- */
+        @media (max-width: 768px) {
+            header { height: 90px; }
+            .mobile-nav-toggle { display: block; }
+            .hero-sub-nav { display: none; }
+            .about-circles { flex-direction: column; align-items: center; min-height: auto; gap: 40px;}
+            .circle-item.center-node { transform: translateY(0); }
+            .carousel-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- UNIFIED GLOBAL HEADER -->
+    <header>
+        <div class="logo-group">
+            <img src="img/homepage/logo.png" alt="Beta Fiesta Logo Asset">
+        </div>
+        <div class="nav-title">BETA FIESTA 2.0</div>
+        <div class="menu-container" id="menuToggle">
+            <img src="img/home/Group 1.png" class="menu-icon-img" alt="Hamburger Menu Icon">
+        </div>
+    </header>
+
+    <!-- MOBILE DROPDOWN DRAWER -->
+    <nav class="mobile-nav-menu" id="mobileMenu">
+        <a href="#biro">Biro-biro</a>
+        <a href="#tentatif">Tentatif Program</a>
+        <a href="#hubungi">Hubungi Kami</a>
+    </nav>
+
+    <!-- BANNER HERO INTERACTIVE DISPLAY -->
+    <section class="hero">
+        <nav class="hero-sub-nav">
+            <a href="#biro">Biro-biro</a>
+            <a href="#tentatif">Tentatif Program</a>
+            <a href="#hubungi">Hubungi Kami</a>
+        </nav>
+
+        <div class="carousel-arrow arrow-left" id="prevSlide">&lt;</div>
+        <div class="hero-title-wrapper">
+            <h1 id="carouselTitle">PRESS</h1>
+        </div>
+        <button class="start-btn">START</button>
+        <div class="carousel-arrow arrow-right" id="nextSlide">&gt;</div>
+
+        <div class="slider-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- MENGENAI SECTION -->
+    <section class="section-container">
+        <h2 class="section-title">Mengenai Beta Fiesta 2.0</h2>
+        <div class="about-text">
+            <p>Beta Fiesta 2.0 ialah sebuah majlis atau program yang dijalankan oleh para pelajar Diploma Teknologi Komunikasi Media Digital (MC112), semester 4 supaya dapat mempamerkan permainan digital mereka yang telah dibuat pada semester sebelumnya.</p>
+
+            <p>Para tetamu atau pencuba Beta (Beta testers)  yang datang ke majlis boleh mencuba main malah memberi maklum balas terhadap permainan-permainan digital buatan mereka.</p>
+        </div>
+        
+        <div class="about-circles">
+            <div class="circle-item side-node">
+                <div class="circle-img-frame">
+                    <img src="img/homepage/circle1.png" alt="Ketua Biro Icon">
+                </div>
+                <p>Ketua Biro</p>
+            </div>
+            
+            <div class="circle-item center-node">
+                <div class="circle-img-frame">
+                    <img src="img/homepage/circle2.png" alt="Majlis Tertinggi Icon">
+                </div>
+                <p>Majlis Tertinggi<br>(Executive Committee)</p>
+            </div>
+            
+            <div class="circle-item side-node">
+                <div class="circle-img-frame">
+                    <img src="img/homepage/circle3.png" alt="Senior Crew Icon">
+                </div>
+                <p>Senior Crew</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KENALI BIRO SECTION -->
+    <section id="biro" class="section-container">
+        <h2 class="section-title">Kenali Biro-biro Kami</h2>
+        <div class="biro-list">
+            <div class="biro-banner" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('img/homepage/box-majlistertinggi.png');">
+                <h3>Majlis Tertinggi<br>(Executive Committee)</h3>
+                <a href="majlistertinggi.html" class="btn-retro">Lebih Lanjut</a>
+            </div>
+            <div class="biro-banner" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('img/homepage/box-ketuabiro.png');">
+                <h3>Ketua Biro</h3>
+                <a href="ketuabiro.html" class="btn-retro">Lebih Lanjut</a>
+            </div>
+            <div class="biro-banner" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('img/homepage/box-seniorcrew.png');">
+                <h3>Senior Crew</h3>
+                <a href="seniorcrew.html" class="btn-retro">Lebih Lanjut</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREW COUNTER SECTION -->
+    <section class="section-container">
+        <h2 class="section-title">Jumlah Crew Beta<br>Fiesta 2.0</h2>
+        <div class="crew-wrapper">
+            <div class="crew-row">
+                <div class="crew-badge" style="background-image: url('img/homepage/seniorcrew.png');"></div>
+                <div class="crew-info"><span class="text-green count">23</span> ORANG</div>
+            </div>
+            <div class="crew-row">
+                <div class="crew-badge" style="background-image: url('img/homepage/juniorcrew.png');"></div>
+                <div class="crew-info"><span class="text-blue count">26</span> ORANG</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTATIF PROGRAM SECTION -->
+    <section id="tentatif" class="section-container">
+        <div class="split-section">
+            <div class="split-left">
+                <h2>TENTATIF PROGRAM</h2>
+                <p>Tentatif penuh Beta Fiesta 2.0 pada 10 dan 24 Jun 2026</p>
+                <a href="tentatif.html" class="btn-retro">Lebih Lanjut</a>
+            </div>
+            <div class="split-right">
+                <img src="img/homepage/lotus.png" alt="Lotus Art Graphic Image">
+            </div>
+        </div>
+    </section>
+
+    <!-- CALENDAR SECTION -->
+    <section class="section-container">
+        <div class="calendar-section">
+            <div class="calendar-widget">
+                <img src="img/homepage/kalendar.png" alt="June 2026 Schedule Calendar Component">
+            </div>
+            <div class="calendar-info">
+                <p>Simpan tarikh Beta Fiesta 2.0 dalam kalendar anda supaya tidak terlepas!</p>
+                <a href="https://www.bing.com/ck/a?!&&p=89936f8505b3a01972fc6030ab4c68e3ecb5bd1c153ec1fb8c88e30469203b6fJmltdHM9MTc4NDQxOTIwMA&ptn=3&ver=2&hsh=4&fclid=204d1e16-a688-6e54-0516-092ba79c6f2f&u=a1aHR0cHM6Ly9jYWxlbmRhci5nb29nbGUuY29tLw" class="btn-retro">Simpan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT LINK LAYERS -->
+    <footer id="hubungi">
+        <div class="footer-content">
+            <h4>Untuk Maklumat Lanjut Mengenai Beta Fiesta 2.0 dan Program akan Datang</h4>
+            <p>Ikuti perkembangan kami:</p>
+            
+            <div class="contact-method">
+                <a href="#" class="contact-row">
+                    <img src="img/homepage/ig.png" alt="Instagram Logo Icon">
+                    <span>@meskommelakaofficial</span>
+                </a>
+                
+                <div class="contact-desc">Hubungi kami jika ada persoalan mengenai Beta Fiesta 2.0 dan tidak terlepas dengan program akan datang_</div>
+                
+                <a href="mailto:amiraaaaa111098@gmail.com" class="contact-row">
+                    <img src="img/homepage/email.png" alt="Email Message Envelope Icon">
+                    <span>amiraaaaa111098@gmail.com</span>
+                </a>
+                <a href="https://wa.me/60146687158" class="contact-row">
+                    <img src="img/homepage/whatsapp.png" alt="WhatsApp Mobile Icon">
+                    <span>014-668 7158</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION LOGIC ENGINE -->
+    <script>
+        // 1. Mobile Menu Drawer Toggle Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileMenu.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+
+        // 2. Functional Text Slide Carousel
+        const slides = ["PRESS", "PLAY", "START"];
+        let currentSlideIndex = 0;
+        
+        const titleEl = document.getElementById('carouselTitle');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+
+        function updateCarousel(index) {
+            currentSlideIndex = index;
+            titleEl.textContent = slides[currentSlideIndex];
+            
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlideIndex);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            let nextIdx = currentSlideIndex - 1;
+            if (nextIdx < 0) nextIdx = slides.length - 1;
+            updateCarousel(nextIdx);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            let nextIdx = currentSlideIndex + 1;
+            if (nextIdx >= slides.length) nextIdx = 0;
+            updateCarousel(nextIdx);
+        });
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => updateCarousel(idx));
+        });
+    </script>
+</body>
+</html>

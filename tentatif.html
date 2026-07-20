@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentatif Program - Beta Fiesta 2.0</title>
+    <!-- Importing Jersey 10 Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN TOKENS & RESET --- */
+        :root {
+            --bg-black: #050505;
+            --text-white: #ffffff;
+            --font-main: 'Jersey 10', sans-serif;
+            --container-width: 1920px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            font-weight: 400;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            background-image: url('img/tentatif/bg.png'); 
+            background-repeat: repeat;
+            color: var(--text-white);
+            width: var(--container-width);
+            margin: 0 auto;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 1080px;
+        }
+
+        /* --- HIGH-FI HEADER NAVIGATION BAR --- */
+        header {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 80px;
+            background: url('img/homepage/top.jpg') center/cover no-repeat;
+            border-bottom: 3px solid #222;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo-group img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-title {
+            font-size: 56px;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 3px 3px 0px #000;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu-container img {
+            width: 45px;
+            height: auto;
+            cursor: pointer;
+            object-fit: contain;
+        }
+
+        /* --- HERO BANNER ZONE --- */
+        .tentatif-hero {
+            width: 100%;
+            height: 320px;
+            background: url('img/tentatif/banner.png') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .btn-back {
+            position: absolute;
+            left: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-block;
+            transition: transform 0.2s ease;
+            z-index: 20;
+        }
+
+        .btn-back img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .page-title {
+            font-size: 64px;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 0px #000;
+            text-transform: uppercase;
+        }
+
+        /* --- SCHEDULE CONTENT CONTAINER --- */
+        .schedule-main-container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0 120px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .schedule-document-wrapper {
+            width: 900px;
+            background-color: #ffffff;
+            padding: 6px; /* Provides precise edge structural borders spacing */
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .schedule-document-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- UNIFIED GLOBAL HEADER -->
+    <header>
+        <div class="logo-group">
+            <img src="img/homepage/logo.png" alt="Beta Fiesta Logo">
+        </div>
+        <div class="nav-title">BETA FIESTA 2.0</div>
+        <div class="menu-container">
+            <img src="img/home/Group 1.png" alt="Menu Icon">
+        </div>
+    </header>
+
+    <!-- HERO BANNER WRAPPER WITH BACK BUTTON -->
+    <section class="tentatif-hero">
+        <a href="index.html" class="btn-back">
+            <img src="img/tentatif/back.png" alt="Go Back Button">
+        </a>
+        <h1 class="page-title">Tentatif Program<br>Beta Fiesta 2.0</h1>
+    </section>
+
+    <!-- HIGH RESOLUTION TENTATIF DISPLAY WORKBENCH -->
+    <main class="schedule-main-container">
+        <div class="schedule-document-wrapper">
+            <!-- Renders the full stylized timeline image directly -->
+            <img src="img/tentatif/tentatif.png" alt="Tentatif Penuh PixelFes 2.0 Schedule Chart">
+        </div>
+    </main>
+
+</body>
+</html>

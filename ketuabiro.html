@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ketua Biro - Beta Fiesta 2.0</title>
+    <!-- Importing Jersey 10 Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN TOKENS & RESET --- */
+        :root {
+            --bg-black: #050505;
+            --text-white: #ffffff;
+            --accent-gold: #ffd700;
+            --font-main: 'Jersey 10', sans-serif;
+            --container-width: 1920px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            font-weight: 400;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            background-image: url('img/ketua-biro/bg.png'); 
+            background-repeat: repeat;
+            color: var(--text-white);
+            width: var(--container-width);
+            margin: 0 auto;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 1080px;
+        }
+
+        /* --- HIGH-FI HEADER NAVIGATION BAR --- */
+        header {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 80px;
+            background: url('img/homepage/top.jpg') center/cover no-repeat;
+            border-bottom: 3px solid #222;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo-group img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-title {
+            font-size: 56px;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 3px 3px 0px #000;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu-container img {
+            width: 45px;
+            height: auto;
+            cursor: pointer;
+            object-fit: contain;
+        }
+
+        /* --- HERO BANNER ZONE --- */
+        .roster-hero {
+            width: 100%;
+            height: 320px;
+            background: url('img/ketua-biro/banner.png') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-back {
+            position: absolute;
+            left: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-block;
+            transition: transform 0.2s ease;
+            z-index: 20;
+        }
+
+        .btn-back img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .page-title {
+            font-size: 64px;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        /* --- VERTICAL LIST ROSTER LAYOUT --- */
+        .roster-container {
+            width: 1000px;
+            margin: 0 auto;
+            padding: 80px 0 150px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            align-items: flex-start;
+            padding-left: 200px; /* Aligns list structural asymmetry matching preview framework */
+        }
+
+        .profile-row-item {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+            width: 100%;
+        }
+
+        .profile-frame {
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .profile-details {
+            font-size: 34px;
+            letter-spacing: 1.5px;
+            text-shadow: 2px 2px 2px #000;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-name {
+            color: #ffffff;
+        }
+
+        .profile-role {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- UNIFIED GLOBAL HEADER -->
+    <header>
+        <div class="logo-group">
+            <img src="img/homepage/logo.png" alt="Beta Fiesta Logo">
+        </div>
+        <div class="nav-title">BETA FIESTA 2.0</div>
+        <div class="menu-container">
+            <img src="img/home/Group 1.png" alt="Menu Icon">
+        </div>
+    </header>
+
+    <!-- HERO BANNER WRAPPER WITH BACK BUTTON -->
+    <section class="roster-hero">
+        <a href="index.html" class="btn-back">
+            <img src="img/ketua-biro/back.png" alt="Go Back Button">
+        </a>
+        <h1 class="page-title">Ketua Biro</h1>
+    </section>
+
+    <!-- VERTICAL ROSTER LIST LAYOUT -->
+    <main class="roster-container">
+        
+        <!-- 1. Putri Masturina -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/putri.png" alt="Putri Masturina Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Putri Masturina</span>
+                <span class="profile-role">(Head of Sponsorship)</span>
+            </div>
+        </div>
+
+        <!-- 2. Amir Danial -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/amirdanial.png" alt="Amir Danial Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Amir Danial</span>
+                <span class="profile-role">(Head of Design)</span>
+            </div>
+        </div>
+
+        <!-- 3. An Nur Hazwani -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/annurhazwani.png" alt="An Nur Hazwani Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">An Nur Hazwani</span>
+                <span class="profile-role">(Head of Photography)</span>
+            </div>
+        </div>
+
+        <!-- 4. Akil Iman -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/akil.png" alt="Akil Iman Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Akil Iman</span>
+                <span class="profile-role">(Head of Videography)</span>
+            </div>
+        </div>
+
+        <!-- 5. Muhammad Rafiq -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/rafiq.png" alt="Muhammad Rafiq Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Muhammad Rafiq</span>
+                <span class="profile-role">(Head of Technical)</span>
+            </div>
+        </div>
+
+        <!-- 6. Luqman Al-Hadee -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/luqman.png" alt="Luqman Al-Hadee Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Luqman Al-Hadee</span>
+                <span class="profile-role">(Head of Logistic)</span>
+            </div>
+        </div>
+
+        <!-- 7. Muhammad Ariff -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/ariff.png" alt="Muhammad Ariff Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Muhammad Ariff</span>
+                <span class="profile-role">(Head of Publicity)</span>
+            </div>
+        </div>
+
+        <!-- 8. Hairi Hakim -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/hairi.png" alt="Hairi Hakim Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Hairi Hakim</span>
+                <span class="profile-role">(Head of Registration)</span>
+            </div>
+        </div>
+
+        <!-- 9. Firdaus Azimi -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/firdaus.png" alt="Firdaus Azimi Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Firdaus Azimi</span>
+                <span class="profile-role">(Head of Food and Allrounders)</span>
+            </div>
+        </div>
+
+        <!-- 10. Wan Irsa -->
+        <div class="profile-row-item">
+            <div class="profile-frame">
+                <img src="img/ketua-biro/wanirsa.png" alt="Wan Irsa Profile Circle">
+            </div>
+            <div class="profile-details">
+                <span class="profile-name">Wan Irsa</span>
+                <span class="profile-role">(Head of Website)</span>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
